@@ -1,0 +1,91 @@
+# ==========================================
+# Môi trường ảo (Virtual Environments)
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+.env/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Bytecode & Python Cache
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# ==========================================
+# Kiểm thử & Phân tích (Testing & Coverage)
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ==========================================
+# IDE & Code Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Hệ điều hành (OS generated)
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+
+# ==========================================
+# Dữ liệu & Trọng số mô hình (Dataset & Weights)
+# ==========================================
+data/
+# outputs/ được giữ lại (kết quả thí nghiệm); chỉ loại checkpoint *.pt vì dung lượng lớn
+outputs/runs_demo/
+*.pt
+*.pth
+*.npz
+*.ckpt
+
+# ==========================================
+# Jupyter Notebook & Gradio Demo
+# ==========================================
+.ipynb_checkpoints/
+.gradio/
+flagged/
+
+# ==========================================
+# Logs & File tạm thời
+# ==========================================
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# Tài liệu cá nhân: báo cáo, slide, ảnh chụp màn hình, script đẩy code
+# (không đưa lên GitHub)
+# ==========================================
+docs/
+bao_cao/
+*.pdf
+*.docx
+*.pptx
+*.bat
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+

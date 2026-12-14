@@ -1,0 +1,57 @@
+{
+  "trashnet_root": "/kaggle/input/garbage-classification/Garbage classification/Garbage classification",
+  "classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "split_seed": 42,
+  "total_images": 2527,
+  "exact_duplicates_removed": [
+    "metal/metal91.jpg",
+    "plastic/plastic152.jpg",
+    "plastic/plastic332.jpg"
+  ],
+  "sizes": {
+    "train": 1766,
+    "val": 379,
+    "test": 379
+  },
+  "counts": {
+    "train": {
+      "cardboard": 282,
+      "glass": 351,
+      "metal": 286,
+      "paper": 416,
+      "plastic": 336,
+      "trash": 95
+    },
+    "val": {
+      "cardboard": 60,
+      "glass": 75,
+      "metal": 62,
+      "paper": 89,
+      "plastic": 72,
+      "trash": 21
+    },
+    "test": {
+      "cardboard": 61,
+      "glass": 75,
+      "metal": 61,
+      "paper": 89,
+      "plastic": 72,
+      "trash": 21
+    }
+  },
+  "fraction_sizes": {
+    "0.1": 180,
+    "0.25": 443,
+    "0.5": 884,
+    "1.0": 1766
+  },
+  "test_near_duplicates_of_train": 9,
+  "near_duplicate_hamming": 6
+}

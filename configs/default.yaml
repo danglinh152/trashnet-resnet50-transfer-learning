@@ -1,0 +1,94 @@
+# Cấu hình mặc định. Ghi đè bằng --set section.key=value, hoặc bằng file có "_base_: default.yaml".
+
+paths:
+  data_dir: data            # nơi kagglehub tải dữ liệu
+  output_dir: outputs       # splits, runs, analysis
+  trashnet_dir: null        # đặt nếu đã tải TrashNet thủ công
+
+datasets:
+  trashnet_kaggle: asdasdasasdas/garbage-classification
+
+classes: [cardboard, glass, metal, paper, plastic, trash]
+trash_class: trash
+
+split:
+  seed: 42
+  val_fraction: 0.15
+  test_fraction: 0.15
+  near_duplicate_hamming: 6       # chỉ để báo số ảnh test gần trùng ảnh train (không loại)
+
+image:
+  pre_resize_short_side: 288
+  size: 224
+  eval_resize: 256
+  rrc_scale: [0.6, 1.0]
+  hflip: 0.5
+  rotation: 15
+  color_jitter: [0.2, 0.2, 0.2, 0.0]
+
+model:
+  weights: IMAGENET1K_V2          # trọng số ImageNet cho 4 phương pháp transfer learning
+  lora_r: 8                       # LoRA: hạng của cập nhật
+  lora_alpha: 16                  # LoRA: hệ số nhân alpha / r
+
+experiment:
+  methods: [scratch, lp, partial, full, lora]
+  fractions: [0.1, 0.25, 0.5, 1.0]   # tỉ lệ tập train TrashNet (tập con lồng nhau, phân tầng)
+  seeds: [42, 43, 44]
+  resample_subsets: true             # mỗi seed rút tập con riêng (vẫn lồng nhau); false = mọi seed dùng tập con của split.seed
+  save_checkpoints:                  # để vẽ Grad-CAM
+    fractions: [1.0]
+    seeds: [42]
+
+linear_probe:                     # LP: hồi quy logistic trên feature ImageNet đóng băng, C chọn theo Macro-F1 val trong mỗi lượt
+  C_grid: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]
+  max_iter: 5000
+  class_weight: balanced
+
+train:                            # Scratch, Partial FT, Full FT, LoRA; learning rate phổ biến, không dò
+  lr_pretrained: 1.0e-4           # trọng số ImageNet được mở (Partial FT, Full FT): nhỏ hơn phần mới 10 lần
+  lr_new: 1.0e-3                  # tham số khởi tạo mới: đầu FC, ma trận LoRA, toàn bộ model Scratch
+  weight_decay: 0.01
+  min_lr: 1.0e-6
+  batch_size: 32
+  label_smoothing: 0.1
+  class_weight: balanced
+  pretrained_budget:              # Partial FT, Full FT, LoRA
+    max_epochs: 50                # lượt chạy thử: nhiều lượt tốt nhất sát trần 30
+    patience: 10                  # dừng khi Macro-F1 val không tăng sau chừng ấy epoch
+    min_steps: 1000               # tập nhỏ: tăng số epoch tối đa để có ít nhất chừng ấy bước
+    min_patience_steps: 250
+  scratch_budget:                 # train từ đầu cần lâu hơn: ngân sách rộng hơn (có lợi cho Scratch)
+    max_epochs: 200               # 80 chưa đủ: lượt scratch_f100_s42 tốt nhất ở epoch 80/80, val còn tăng
+    patience: 30
+    min_steps: 4000
+    min_patience_steps: 600
+  min_delta: 1.0e-4
+
+eval:
+  batch_size: 128
+
+amp: true
+
+stats:
+  n_boot: 5000                    # bootstrap phân cấp: lấy mẫu lại seed, rồi ảnh test
+  bootstrap_seed: 2026
+
+selection:                        # quy tắc chọn cách transfer learning theo lượng dữ liệu
+  delta: 0.03                     # chấp nhận kém cách cao nhất tối đa chừng này Macro-F1 để đổi lấy chi phí thấp hơn
+  sensitivity: [0.02, 0.05]       # lặp lại quy tắc với các δ này (chỉ mô tả)
+  time_tie: 0.0                   # 0 = không dùng quy tắc phụ: chọn đúng cách train nhanh nhất trong các ứng viên (như báo cáo)
+
+analysis:
+  small_fraction: 0.1             # H2: so khoảng cách ở tỉ lệ nhỏ nhất với 100%
+  full_fraction: 1.0
+
+gradcam:
+  fraction: 1.0
+  seed: 42
+  n_per_group: 8                  # số ảnh mỗi lưới
+  sample_seed: 0
+
+runtime:
+  num_workers: 2
+  device: auto

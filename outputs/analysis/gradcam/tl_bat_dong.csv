@@ -1,0 +1,9 @@
+rel,label,pred_scratch,conf_scratch,vung_chu_y_scratch,pred_lp,conf_lp,vung_chu_y_lp,pred_partial,conf_partial,vung_chu_y_partial,pred_full,conf_full,vung_chu_y_full,pred_lora,conf_lora,vung_chu_y_lora
+cardboard/cardboard189.jpg,cardboard,cardboard,0.917,,paper,0.967,,cardboard,0.685,,cardboard,0.851,,cardboard,0.911,
+cardboard/cardboard63.jpg,cardboard,plastic,0.582,,plastic,0.521,,cardboard,0.761,,cardboard,0.445,,cardboard,0.516,
+glass/glass211.jpg,glass,glass,0.917,,plastic,0.673,,glass,0.821,,glass,0.77,,glass,0.82,
+glass/glass412.jpg,glass,glass,0.908,,plastic,0.699,,glass,0.862,,glass,0.719,,glass,0.879,
+paper/paper120.jpg,paper,paper,0.616,,plastic,0.482,,paper,0.738,,paper,0.423,,paper,0.647,
+plastic/plastic364.jpg,plastic,paper,0.649,,paper,0.691,,plastic,0.386,,paper,0.695,,plastic,0.411,
+plastic/plastic467.jpg,plastic,metal,0.775,,trash,0.702,,metal,0.877,,metal,0.792,,metal,0.843,
+trash/trash89.jpg,trash,trash,0.984,,paper,0.633,,paper,0.639,,trash,0.909,,paper,0.734,

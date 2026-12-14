@@ -1,0 +1,17 @@
+{
+  "fraction": 1.0,
+  "seed": 42,
+  "methods": [
+    "scratch",
+    "lp",
+    "partial",
+    "full",
+    "lora"
+  ],
+  "grids": [
+    "/content/drive/MyDrive/waste-tl-compare/outputs/analysis/gradcam/ngau_nhien.png",
+    "/content/drive/MyDrive/waste-tl-compare/outputs/analysis/gradcam/scratch_sai_tl_dung.png",
+    "/content/drive/MyDrive/waste-tl-compare/outputs/analysis/gradcam/tl_bat_dong.png",
+    "/content/drive/MyDrive/waste-tl-compare/outputs/analysis/gradcam/tat_ca_sai.png"
+  ]
+}

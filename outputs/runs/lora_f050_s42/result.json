@@ -1,0 +1,174 @@
+{
+  "method": "lora",
+  "fraction": 0.5,
+  "seed": 42,
+  "n_train": 884,
+  "subset_seed": 42,
+  "subset_fingerprint": "9bcd51da9cdf57a62989a2a704b8f81350093ceb",
+  "lrs": {
+    "lr_pretrained": 0.0001,
+    "lr_new": 0.001
+  },
+  "best_epoch": 23,
+  "epochs_run": 33,
+  "max_epochs": 50,
+  "patience": 10,
+  "steps_per_epoch": 27,
+  "train_acc_at_best": 1.0,
+  "train_acc_last": 1.0,
+  "steps_run": 891,
+  "train_seconds": 195.75285355600045,
+  "seconds_per_epoch": 5.9319046532121344,
+  "peak_gpu_mb": 1399.14892578125,
+  "device_name": "Tesla T4",
+  "trainable_params": 646150,
+  "total_params": 24154182,
+  "checks": {
+    "frozen_params_max_diff": 0.0,
+    "frozen_params_unchanged": true,
+    "frozen_bn_stats_max_diff": 0.0,
+    "frozen_bn_stats_unchanged": true
+  },
+  "metrics": {
+    "val": {
+      "n": 379,
+      "accuracy": 0.9340369393139841,
+      "macro_f1": 0.9207473554771797,
+      "f1_per_class": {
+        "cardboard": 0.9666666666666667,
+        "glass": 0.9333333333333333,
+        "metal": 0.9193548387096774,
+        "paper": 0.9717514124293786,
+        "plastic": 0.9041095890410958,
+        "trash": 0.8292682926829268
+      },
+      "frac_pred_trash": 0.052770448548812667,
+      "mean_confidence": 0.7842861867244014,
+      "mean_confidence_correct": 0.7992415860685883,
+      "mean_confidence_wrong": 0.5725177320107164,
+      "ece": 0.15123896612907325,
+      "confusion": [
+        [
+          58,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          70,
+          1,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          57,
+          0,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          86,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          66,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          2,
+          17
+        ]
+      ]
+    },
+    "test": {
+      "n": 379,
+      "accuracy": 0.9182058047493403,
+      "macro_f1": 0.9075389533510091,
+      "f1_per_class": {
+        "cardboard": 0.9666666666666667,
+        "glass": 0.9379310344827586,
+        "metal": 0.916030534351145,
+        "paper": 0.9257142857142857,
+        "plastic": 0.8783783783783784,
+        "trash": 0.8205128205128205
+      },
+      "frac_pred_trash": 0.047493403693931395,
+      "mean_confidence": 0.7838334513662664,
+      "mean_confidence_correct": 0.8076399181316661,
+      "mean_confidence_wrong": 0.5165866631611314,
+      "ece": 0.13689928381713937,
+      "confusion": [
+        [
+          58,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          68,
+          1,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          60,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          81,
+          4,
+          1
+        ],
+        [
+          0,
+          2,
+          5,
+          0,
+          65,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          1,
+          16
+        ]
+      ]
+    }
+  },
+  "fingerprints": {
+    "val": "0116348cdc857b8b3e35dc40b02340f3ec2f8c22",
+    "test": "8b797be903be1390b6b39785350ede0b31332aee"
+  }
+}

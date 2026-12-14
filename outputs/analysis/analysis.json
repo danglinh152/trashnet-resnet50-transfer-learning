@@ -1,0 +1,808 @@
+{
+  "fractions": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Cả 4 cách transfer learning đều tốt hơn train từ đầu, ở mọi tỉ lệ dữ liệu",
+      "measure": "Δ Macro-F1 test (phương pháp − Scratch), từng ô",
+      "estimate": "15/16 ô có cận dưới KTC > 0; ô yếu nhất: LP − Scratch ở 100%: +0.027 [-0.024; +0.076]",
+      "verdict": "ủng hộ một phần"
+    },
+    {
+      "id": "H2",
+      "claim": "Lợi thế của transfer learning so với train từ đầu lớn hơn khi ít dữ liệu (10% so với 100%)",
+      "measure": "(TL − Scratch ở 10%) − (TL − Scratch ở 100%), TL = trung bình 4 cách",
+      "estimate": "+0.080 [+0.023; +0.137]",
+      "verdict": "ủng hộ",
+      "delta": 0.0802942112032845,
+      "ci_low": 0.023432584114390802,
+      "ci_high": 0.1369528174731385,
+      "p": 0.0076,
+      "n_replicates": 3,
+      "n_items": 379
+    }
+  ],
+  "tl_vs_scratch": [
+    {
+      "label": "LP − Scratch",
+      "method": "lp",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.14649721674613903,
+      "ci_low": 0.07654145775875523,
+      "ci_high": 0.21436823591310694,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Partial FT − Scratch",
+      "method": "partial",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.1719938486114354,
+      "ci_low": 0.11373906021246236,
+      "ci_high": 0.2285476170569172,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Full FT − Scratch",
+      "method": "full",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.15876248256722603,
+      "ci_low": 0.10828491554042437,
+      "ci_high": 0.2097452663917215,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LoRA − Scratch",
+      "method": "lora",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.1615613962358895,
+      "ci_low": 0.10073313803591258,
+      "ci_high": 0.2187471448575262,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − Scratch",
+      "method": "lp",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.12340709210406642,
+      "ci_low": 0.06416330696283047,
+      "ci_high": 0.1814513193455369,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Partial FT − Scratch",
+      "method": "partial",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.15923703105912035,
+      "ci_low": 0.08829419823873996,
+      "ci_high": 0.2304707004464441,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Full FT − Scratch",
+      "method": "full",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.15839744818412005,
+      "ci_low": 0.09944359256907266,
+      "ci_high": 0.21915593308987308,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LoRA − Scratch",
+      "method": "lora",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.1474003447076231,
+      "ci_low": 0.10254820909885991,
+      "ci_high": 0.1932893282971451,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − Scratch",
+      "method": "lp",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.08196543448091975,
+      "ci_low": 0.02120997980338933,
+      "ci_high": 0.13918158657184226,
+      "p": 0.008,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Partial FT − Scratch",
+      "method": "partial",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.13258497591224816,
+      "ci_low": 0.07444232623782103,
+      "ci_high": 0.18953340949908917,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Full FT − Scratch",
+      "method": "full",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.13683612216664376,
+      "ci_low": 0.07042384549362986,
+      "ci_high": 0.19883533035872378,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LoRA − Scratch",
+      "method": "lora",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.12981508072433023,
+      "ci_low": 0.06652774945724071,
+      "ci_high": 0.192071906182256,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − Scratch",
+      "method": "lp",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": 0.026835300736952727,
+      "ci_low": -0.02440287893025044,
+      "ci_high": 0.07636142640028028,
+      "p": 0.282,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − Scratch",
+      "method": "partial",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": 0.09167751727045093,
+      "ci_low": 0.04505637762205381,
+      "ci_high": 0.14156113949715474,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Full FT − Scratch",
+      "method": "full",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": 0.10485435319447656,
+      "ci_low": 0.06894712855789531,
+      "ci_high": 0.14650005383163966,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LoRA − Scratch",
+      "method": "lora",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": 0.09427092814567195,
+      "ci_low": 0.05630804357992541,
+      "ci_high": 0.13534006274974572,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    }
+  ],
+  "tl_pairs": [
+    {
+      "label": "LP − Partial FT",
+      "a": "lp",
+      "b": "partial",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": -0.025496631865296382,
+      "ci_low": -0.07059342518356279,
+      "ci_high": 0.01421319358979033,
+      "p": 0.2208,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − Full FT",
+      "a": "lp",
+      "b": "full",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": -0.012265265821087001,
+      "ci_low": -0.0663996167997994,
+      "ci_high": 0.03561114933231465,
+      "p": 0.6216,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − LoRA",
+      "a": "lp",
+      "b": "lora",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": -0.015064179489750473,
+      "ci_low": -0.05379044462204259,
+      "ci_high": 0.02452897897835577,
+      "p": 0.4192,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − Full FT",
+      "a": "partial",
+      "b": "full",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.01323136604420938,
+      "ci_low": -0.022361834879495654,
+      "ci_high": 0.047096636576385506,
+      "p": 0.4204,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − LoRA",
+      "a": "partial",
+      "b": "lora",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": 0.010432452375545909,
+      "ci_low": -0.023634210231305595,
+      "ci_high": 0.046890101250186625,
+      "p": 0.5348,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Full FT − LoRA",
+      "a": "full",
+      "b": "lora",
+      "fraction": 0.1,
+      "panel": 0.1,
+      "delta": -0.002798913668663472,
+      "ci_low": -0.046187857456713124,
+      "ci_high": 0.041203176192625125,
+      "p": 0.8852,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − Partial FT",
+      "a": "lp",
+      "b": "partial",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": -0.03582993895505393,
+      "ci_low": -0.07909115906337338,
+      "ci_high": 0.004307998332698102,
+      "p": 0.0836,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − Full FT",
+      "a": "lp",
+      "b": "full",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": -0.03499035608005363,
+      "ci_low": -0.08290964144466763,
+      "ci_high": 0.009532049013179248,
+      "p": 0.1164,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − LoRA",
+      "a": "lp",
+      "b": "lora",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": -0.02399325260355667,
+      "ci_low": -0.06858087280604737,
+      "ci_high": 0.018172065684383575,
+      "p": 0.2556,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − Full FT",
+      "a": "partial",
+      "b": "full",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.0008395828750002998,
+      "ci_low": -0.04100177421980554,
+      "ci_high": 0.04109215445031415,
+      "p": 0.934,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − LoRA",
+      "a": "partial",
+      "b": "lora",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.011836686351497261,
+      "ci_low": -0.043256907403001456,
+      "ci_high": 0.06297331346392214,
+      "p": 0.6144,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Full FT − LoRA",
+      "a": "full",
+      "b": "lora",
+      "fraction": 0.25,
+      "panel": 0.25,
+      "delta": 0.010997103476496961,
+      "ci_low": -0.027605415528959707,
+      "ci_high": 0.05366768756413503,
+      "p": 0.626,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − Partial FT",
+      "a": "lp",
+      "b": "partial",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": -0.05061954143132841,
+      "ci_low": -0.09069427823770837,
+      "ci_high": -0.01377012257953398,
+      "p": 0.0068,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − Full FT",
+      "a": "lp",
+      "b": "full",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": -0.05487068768572401,
+      "ci_low": -0.09555973626599215,
+      "ci_high": -0.015978216094827732,
+      "p": 0.0092,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − LoRA",
+      "a": "lp",
+      "b": "lora",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": -0.04784964624341048,
+      "ci_low": -0.08429714253672799,
+      "ci_high": -0.014636603786492074,
+      "p": 0.0048,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Partial FT − Full FT",
+      "a": "partial",
+      "b": "full",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": -0.004251146254395599,
+      "ci_low": -0.04258319397621567,
+      "ci_high": 0.034674993631079926,
+      "p": 0.806,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − LoRA",
+      "a": "partial",
+      "b": "lora",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.0027698951879179257,
+      "ci_low": -0.03660938559041735,
+      "ci_high": 0.03755827128633301,
+      "p": 0.8624,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Full FT − LoRA",
+      "a": "full",
+      "b": "lora",
+      "fraction": 0.5,
+      "panel": 0.5,
+      "delta": 0.007021041442313525,
+      "ci_low": -0.027627670920733073,
+      "ci_high": 0.03959445102697408,
+      "p": 0.6676,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "LP − Partial FT",
+      "a": "lp",
+      "b": "partial",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": -0.0648422165334982,
+      "ci_low": -0.10537195404102549,
+      "ci_high": -0.0248231744208111,
+      "p": 0.0024,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − Full FT",
+      "a": "lp",
+      "b": "full",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": -0.07801905245752383,
+      "ci_low": -0.1160707084480594,
+      "ci_high": -0.04455251046147141,
+      "p": 0.0002,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "LP − LoRA",
+      "a": "lp",
+      "b": "lora",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": -0.06743562740871922,
+      "ci_low": -0.10666373246856964,
+      "ci_high": -0.03247961132300006,
+      "p": 0.0008,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "khác biệt có ý nghĩa"
+    },
+    {
+      "label": "Partial FT − Full FT",
+      "a": "partial",
+      "b": "full",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": -0.013176835924025632,
+      "ci_low": -0.04716285033934566,
+      "ci_high": 0.016009245702038856,
+      "p": 0.4112,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Partial FT − LoRA",
+      "a": "partial",
+      "b": "lora",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": -0.002593410875221025,
+      "ci_low": -0.03498745744188385,
+      "ci_high": 0.02782646389272978,
+      "p": 0.8752,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    },
+    {
+      "label": "Full FT − LoRA",
+      "a": "full",
+      "b": "lora",
+      "fraction": 1.0,
+      "panel": 1.0,
+      "delta": 0.010583425048804607,
+      "ci_low": -0.010208167272387053,
+      "ci_high": 0.03518701493721336,
+      "p": 0.326,
+      "n_replicates": 3,
+      "n_items": 379,
+      "verdict": "chưa kết luận được"
+    }
+  ],
+  "selection": [
+    {
+      "fraction": 0.1,
+      "n_train": 180,
+      "best": "partial",
+      "candidates": [
+        "partial",
+        "lora",
+        "full",
+        "lp"
+      ],
+      "recommended": "lp",
+      "vs_best": {
+        "delta": -0.025496631865296382,
+        "ci_low": -0.07059342518356279,
+        "ci_high": 0.01421319358979033,
+        "p": 0.2208,
+        "n_replicates": 3,
+        "n_items": 379
+      },
+      "sensitivity": {
+        "0.02": "full",
+        "0.05": "lp"
+      },
+      "mean": {
+        "scratch": 0.6185493723871266,
+        "lp": 0.7650465891332656,
+        "partial": 0.790543220998562,
+        "full": 0.7773118549543526,
+        "lora": 0.7801107686230161
+      },
+      "minutes": {
+        "scratch": 11.602608499588884,
+        "lp": 0.06865414102222632,
+        "partial": 2.4626289933833254,
+        "full": 2.361485579061107,
+        "lora": 2.9783823056777843
+      },
+      "params": {
+        "scratch": 23520326,
+        "lp": 12294,
+        "partial": 14977030,
+        "full": 23520326,
+        "lora": 646150
+      },
+      "delta": 0.03,
+      "time_tie": 0.0
+    },
+    {
+      "fraction": 0.25,
+      "n_train": 443,
+      "best": "partial",
+      "candidates": [
+        "partial",
+        "full",
+        "lora"
+      ],
+      "recommended": "partial",
+      "vs_best": null,
+      "sensitivity": {
+        "0.02": "partial",
+        "0.05": "lp"
+      },
+      "mean": {
+        "scratch": 0.6985781649903569,
+        "lp": 0.8219852570944233,
+        "partial": 0.8578151960494772,
+        "full": 0.8569756131744769,
+        "lora": 0.8459785096979799
+      },
+      "minutes": {
+        "scratch": 12.08944376225555,
+        "lp": 0.11510379067222959,
+        "partial": 1.9854278378555439,
+        "full": 2.248542739955565,
+        "lora": 2.028729991216657
+      },
+      "params": {
+        "scratch": 23520326,
+        "lp": 12294,
+        "partial": 14977030,
+        "full": 23520326,
+        "lora": 646150
+      },
+      "delta": 0.03,
+      "time_tie": 0.0
+    },
+    {
+      "fraction": 0.5,
+      "n_train": 884,
+      "best": "full",
+      "candidates": [
+        "full",
+        "partial",
+        "lora"
+      ],
+      "recommended": "partial",
+      "vs_best": {
+        "delta": -0.004251146254395599,
+        "ci_low": -0.04258319397621567,
+        "ci_high": 0.034674993631079926,
+        "p": 0.806,
+        "n_replicates": 3,
+        "n_items": 379
+      },
+      "sensitivity": {
+        "0.02": "partial",
+        "0.05": "partial"
+      },
+      "mean": {
+        "scratch": 0.7609888528962147,
+        "lp": 0.8429542873771344,
+        "partial": 0.8935738288084628,
+        "full": 0.8978249750628584,
+        "lora": 0.8908039336205449
+      },
+      "minutes": {
+        "scratch": 15.126155958116678,
+        "lp": 0.1635402903999976,
+        "partial": 1.9443795064888845,
+        "full": 2.0491796255888706,
+        "lora": 2.4652363846333425
+      },
+      "params": {
+        "scratch": 23520326,
+        "lp": 12294,
+        "partial": 14977030,
+        "full": 23520326,
+        "lora": 646150
+      },
+      "delta": 0.03,
+      "time_tie": 0.0
+    },
+    {
+      "fraction": 1.0,
+      "n_train": 1766,
+      "best": "full",
+      "candidates": [
+        "full",
+        "lora",
+        "partial"
+      ],
+      "recommended": "full",
+      "vs_best": null,
+      "sensitivity": {
+        "0.02": "full",
+        "0.05": "full"
+      },
+      "mean": {
+        "scratch": 0.8336560328785524,
+        "lp": 0.8604913336155051,
+        "partial": 0.9253335501490033,
+        "full": 0.938510386073029,
+        "lora": 0.9279269610242243
+      },
+      "minutes": {
+        "scratch": 27.88906901902222,
+        "lp": 0.3322912279333347,
+        "partial": 4.937038660622216,
+        "full": 4.102091535677783,
+        "lora": 4.735751193105557
+      },
+      "params": {
+        "scratch": 23520326,
+        "lp": 12294,
+        "partial": 14977030,
+        "full": 23520326,
+        "lora": 646150
+      },
+      "delta": 0.03,
+      "time_tie": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "check": "Không còn ảnh trùng hoàn toàn (MD5) trong TrashNet",
+      "status": "ĐẠT",
+      "detail": "đã loại 3 ảnh; train/val/test = {'train': 1766, 'val': 379, 'test': 379}"
+    },
+    {
+      "check": "Ảnh test có ảnh gần trùng trong train (pHash ≤ 6; chỉ báo, không loại)",
+      "status": "LƯU Ý",
+      "detail": "9 ảnh"
+    },
+    {
+      "check": "Tập con theo tỉ lệ lồng nhau và đủ 6 lớp, ở mọi seed",
+      "status": "ĐẠT",
+      "detail": "10%: 180 ảnh, 25%: 443 ảnh, 50%: 884 ảnh, 100%: 1766 ảnh"
+    },
+    {
+      "check": "Mọi phương pháp dùng đúng cùng tập con train ở mỗi (tỉ lệ, seed)",
+      "status": "ĐẠT",
+      "detail": "12 cặp (tỉ lệ, seed)"
+    },
+    {
+      "check": "Mọi lượt chấm trên đúng cùng tập val và test",
+      "status": "ĐẠT",
+      "detail": "val: 1 phiên bản, test: 1 phiên bản"
+    },
+    {
+      "check": "Hồi quy logistic (LP) hội tụ",
+      "status": "ĐẠT",
+      "detail": "10/10 lượt"
+    },
+    {
+      "check": "Phần bị đóng băng không đổi (tham số, và thống kê BN của phần không train)",
+      "status": "ĐẠT",
+      "detail": "max Δ = 0.0e+00"
+    },
+    {
+      "check": "Mọi lượt dùng đúng ngân sách epoch, tập con và learning rate của config hiện tại",
+      "status": "ĐẠT",
+      "detail": "đúng"
+    },
+    {
+      "check": "Lượt chạy hết trần epoch với epoch tốt nhất trong 20% epoch cuối (có thể cần ngân sách dài hơn)",
+      "status": "LƯU Ý",
+      "detail": "scratch_f050_s43, scratch_f100_s43"
+    },
+    {
+      "check": "Mọi lượt chạy trên cùng loại thiết bị (thời gian train so sánh được)",
+      "status": "ĐẠT",
+      "detail": "Tesla T4"
+    },
+    {
+      "check": "Đủ mọi lượt đã lên kế hoạch",
+      "status": "ĐẠT",
+      "detail": "58 lượt"
+    }
+  ]
+}

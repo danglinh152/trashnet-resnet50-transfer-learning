@@ -1,0 +1,46 @@
+{
+  "C_grid": [
+    {
+      "C": 0.001,
+      "val_macro_f1": 0.8162745708481648,
+      "n_iter": 27,
+      "converged": true
+    },
+    {
+      "C": 0.003,
+      "val_macro_f1": 0.8188506772441139,
+      "n_iter": 33,
+      "converged": true
+    },
+    {
+      "C": 0.01,
+      "val_macro_f1": 0.824709024483604,
+      "n_iter": 39,
+      "converged": true
+    },
+    {
+      "C": 0.03,
+      "val_macro_f1": 0.8291120776418898,
+      "n_iter": 42,
+      "converged": true
+    },
+    {
+      "C": 0.1,
+      "val_macro_f1": 0.833083893304979,
+      "n_iter": 32,
+      "converged": true
+    },
+    {
+      "C": 0.3,
+      "val_macro_f1": 0.833083893304979,
+      "n_iter": 35,
+      "converged": true
+    },
+    {
+      "C": 1.0,
+      "val_macro_f1": 0.8327554119073088,
+      "n_iter": 29,
+      "converged": true
+    }
+  ]
+}

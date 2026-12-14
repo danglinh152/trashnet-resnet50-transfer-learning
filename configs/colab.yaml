@@ -1,0 +1,6 @@
+# Google Colab: dữ liệu ở đĩa cục bộ (nhanh), kết quả trên Google Drive (giữ lại giữa các phiên).
+_base_: default.yaml
+
+paths:
+  data_dir: /content/data
+  output_dir: /content/drive/MyDrive/waste-tl-compare/outputs
